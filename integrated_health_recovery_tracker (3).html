@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rivendell &amp; Grace — Health &amp; Recovery Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --elven-sage: #4e7d69;
+      --elven-forest: #274438;
+      --mallorn-gold: #c9a66b;
+      --stream-blue: #6a9ab0;
+      --mist-bg: #f6f8f5;
+    }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at 12% 15%, rgba(212, 232, 224, 0.72), transparent 45%),
+                  radial-gradient(circle at 88% 20%, rgba(242, 232, 207, 0.65), transparent 45%),
+                  radial-gradient(circle at 50% 90%, rgba(214, 230, 240, 0.55), transparent 50%),
+                  var(--mist-bg);
+      color: #24352e;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-serif-kdrama {
+      font-family: 'Gowun Batang', serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(140, 173, 158, 0.25);
+      box-shadow: 0 8px 26px rgba(39, 68, 56, 0.06);
+    }
+    .firefly {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(245, 224, 155, 0.95) 0%, rgba(245, 224, 155, 0) 70%);
+      pointer-events: none;
+      animation: floatGlow 10s ease-in-out infinite;
+      z-index: 0;
+    }
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.35; }
+      50% { transform: translateY(-22px) scale(1.25); opacity: 0.85; }
+    }
+    .pacer-orb {
+      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+    }
+    .pacer-inhale {
+      transform: scale(1.42);
+      box-shadow: 0 0 32px rgba(106, 154, 176, 0.45);
+    }
+    .pacer-exhale {
+      transform: scale(0.9);
+      box-shadow: 0 0 12px rgba(78, 125, 105, 0.25);
+    }
+    .tab-btn {
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4e7d69, #3b6352);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(59, 99, 82, 0.22);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-16 relative">
+  <!-- Subtle Floating Fireflies -->
+  <div class="firefly" style="top:14%; left:10%; animation-delay:0s;"></div>
+  <div class="firefly" style="top:28%; left:86%; animation-delay:2.2s;"></div>
+  <div class="firefly" style="top:64%; left:18%; animation-delay:4.1s;"></div>
+  <div class="firefly" style="top:76%; left:82%; animation-delay:1.5s;"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#274438] text-[#fdfaf2] px-4 py-2.5 rounded-2xl shadow-xl text-sm font-medium border border-[#c9a66b]/50 transition-all"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-[#8cad9e]/25">
+    <div class="max-w-4xl mx-auto px-4 pt-4 pb-3">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-[#274438] tracking-tight">Rivendell &amp; Grace</h1>
+          <p id="header-goal-label" class="text-xs text-[#5d7a6e] font-medium">Balanced Wellness Journey</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="streak-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#eaf2ee] text-[#274438] border border-[#c5d8cf]">
+            🍃 0 day streak
+          </span>
+        </div>
+      </div>
+
+      <!-- 5-Tab Navigation -->
+      <nav class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Primary Tabs">
+        <button class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#3c594d] bg-[#edf3f0]/80" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#3c594d] bg-[#edf3f0]/80" data-tab="workouts" onclick="switchTab('workouts')">Workouts</button>
+        <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#3c594d] bg-[#edf3f0]/80" data-tab="mind" onclick="switchTab('mind')">Stretches &amp; Mind</button>
+        <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#3c594d] bg-[#edf3f0]/80" data-tab="measurements" onclick="switchTab('measurements')">Measurements</button>
+        <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#3c594d] bg-[#edf3f0]/80" data-tab="safety" onclick="switchTab('safety')">Safety &amp; Logs</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-4 mt-5 space-y-5">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="space-y-5">
+      <!-- Setup Banner (shown until configured) -->
+      <div id="setup-banner" class="hidden glass-card rounded-2xl p-4 border-l-4 border-l-[#c9a66b]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#274438]">Welcome to your sanctuary ✨</h2>
+            <p class="text-xs text-[#557065] mt-0.5">Personalize your goal, height, and optional private GitHub backup in Safety &amp; Logs.</p>
+          </div>
+          <button onclick="switchTab('safety')" class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl bg-[#4e7d69] text-white text-xs font-semibold hover:bg-[#3f6756]">Open Setup</button>
+        </div>
+      </div>
+
+      <!-- Elven Starlight & Fellowship Rank -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-[#8c7344]">The Journey Streak</p>
+            <h2 id="rank-title" class="text-lg sm:text-xl font-bold text-[#274438] mt-0.5">Shire Gardener</h2>
+          </div>
+          <div class="text-right">
+            <span id="xp-badge" class="inline-block px-3 py-1 rounded-full bg-[#f8f1df] text-[#7a602f] border border-[#e3cfa2] text-xs font-bold">
+              ✨ 0 Starlight
+            </span>
+          </div>
+        </div>
+        <div class="mt-3 w-full h-3 rounded-full bg-[#e6eeea] overflow-hidden">
+          <div id="xp-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #88b5a2, #6a9ab0, #d4b477);"></div>
+        </div>
+        <p id="rank-next" class="text-xs text-[#5b7569] mt-2">Complete a daily ritual to earn +10 Elven Starlight.</p>
+      </div>
+
+      <!-- Weight / Goal Summary -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-xs text-[#647f73] font-medium">Current / Latest Weight</p>
+          <p id="ov-current-weight" class="text-2xl font-bold text-[#274438] mt-1">—</p>
+          <p id="ov-bmi" class="text-xs text-[#6d877b] mt-0.5">BMI: Set height in Setup</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-xs text-[#647f73] font-medium">Goal Range</p>
+          <p id="ov-goal-range" class="text-lg font-bold text-[#274438] mt-1">Not set yet</p>
+          <div class="mt-2 h-2 w-full rounded-full bg-[#e6eeea] overflow-hidden">
+            <div id="ov-goal-bar" class="h-full rounded-full bg-[#4e7d69] transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-xs text-[#647f73] font-medium">Daily Energy / Confidence</p>
+          <div class="flex items-center gap-2 mt-2">
+            <input id="confidence-slider" type="range" min="1" max="10" value="7" oninput="saveConfidence(this.value)" class="w-full accent-[#4e7d69]" />
+            <span id="confidence-val" class="text-sm font-bold text-[#274438] w-6 text-right">7</span>
+          </div>
+          <p class="text-[11px] text-[#6d877b] mt-1">1 = very low, 10 = steady &amp; bright</p>
+        </div>
+      </div>
+
+      <!-- Daily Rituals Checklist -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-[#274438]">Today's Gentle Rituals</h2>
+            <p class="text-xs text-[#617b6f]">Small calm steps keep the journey effortless.</p>
+          </div>
+          <span id="habits-count" class="text-xs font-semibold text-[#4e7d69] bg-[#eaf2ee] px-2.5 py-1 rounded-full">0 / 0</span>
+        </div>
+        <div id="habits-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WORKOUTS ==================== -->
+    <section id="tab-workouts" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-[#274438]">Weekly Movement Plan</h2>
+            <p class="text-xs text-[#617b6f]">Joint-friendly, upright &amp; calm. Filter by day:</p>
+          </div>
+          <div class="flex items-center gap-2 bg-[#edf3f0] rounded-xl px-3 py-1.5">
+            <span id="timer-display" class="text-sm font-bold text-[#274438] tabular-nums w-12 text-center">00:45</span>
+            <button onclick="setTimer(45)" class="text-[11px] px-2 py-0.5 rounded bg-white text-[#3b574b] font-semibold">45s</button>
+            <button onclick="setTimer(60)" class="text-[11px] px-2 py-0.5 rounded bg-white text-[#3b574b] font-semibold">60s</button>
+            <button id="timer-toggle" onclick="toggleTimer()" class="text-[11px] px-2.5 py-0.5 rounded bg-[#4e7d69] text-white font-semibold">Start</button>
+            <button onclick="resetTimer()" class="text-[11px] px-2 py-0.5 rounded bg-white text-[#3b574b] font-semibold">Reset</button>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          <button onclick="setDayFilter('All')" data-day="All" class="day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#4e7d69] text-white">All</button>
+          <button onclick="setDayFilter('Mon')" data-day="Mon" class="day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#edf3f0] text-[#3c594d]">Mon</button>
+          <button onclick="setDayFilter('Tue')" data-day="Tue" class="day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#edf3f0] text-[#3c594d]">Tue</button>
+          <button onclick="setDayFilter('Wed')" data-day="Wed" class="day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#edf3f0] text-[#3c594d]">Wed</button>
+          <button onclick="setDayFilter('Thu')" data-day="Thu" class="day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#edf3f0] text-[#3c594d]">Thu</button>
+          <button onclick="setDayFilter('Fri')" data-day="Fri" class="day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#edf3f0] text-[#3c594d]">Fri</button>
+          <button onclick="setDayFilter('Weekend')" data-day="Weekend" class="day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#edf3f0] text-[#3c594d]">Weekend</button>
+        </div>
+      </div>
+
+      <div id="pre-stretches-card" class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438] mb-2">Pre-Workout Warm-Up</h3>
+        <div id="pre-stretches-list" class="space-y-2"></div>
+      </div>
+
+      <div id="workout-list" class="space-y-3"></div>
+
+      <div id="post-stretches-card" class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438] mb-2">Post-Workout Cool-Down</h3>
+        <div id="post-stretches-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STRETCHES & MIND ==================== -->
+    <section id="tab-mind" class="hidden space-y-5">
+      <!-- 4-6 Breathing Pacer -->
+      <div class="glass-card rounded-2xl p-6 text-center">
+        <h2 class="text-lg font-bold text-[#274438]">4–6 Calm Breathing Pacer</h2>
+        <p class="text-xs text-[#617b6f] mt-1">Inhale softly for 4s, exhale slowly for 6s to soothe tension.</p>
+        <div class="my-8 flex items-center justify-center">
+          <div id="pacer-orb" class="pacer-orb w-28 h-28 rounded-full flex items-center justify-center text-white font-semibold text-sm shadow-lg" style="background: radial-gradient(circle, #79a7ba 0%, #4e7d69 100%);">
+            <span id="pacer-text">Ready</span>
+          </div>
+        </div>
+        <button id="pacer-btn" onclick="togglePacer()" class="px-5 py-2 rounded-xl bg-[#4e7d69] text-white text-sm font-semibold hover:bg-[#3f6756]">Begin Breathing</button>
+      </div>
+
+      <!-- Daily Mobility Stretches -->
+      <div class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438] mb-2">Quick Daily Desk &amp; Mobility Resets</h3>
+        <div id="daily-stretches-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Reflection Journal -->
+      <div class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438]">Quiet Reflection Journal</h3>
+        <p class="text-xs text-[#617b6f] mb-3">Note small wins, mood, or energy shifts.</p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="journal-input" type="text" placeholder="Write a gentle note for today..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#c8dad1] bg-white/90 text-sm focus:outline-none focus:ring-2 focus:ring-[#4e7d69]/40" />
+          <button onclick="addJournalEntry()" class="px-4 py-2 rounded-xl bg-[#4e7d69] text-white text-sm font-semibold hover:bg-[#3f6756]">Save Note</button>
+        </div>
+        <div id="journal-list" class="mt-4 space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MEASUREMENTS ==================== -->
+    <section id="tab-measurements" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5">
+        <h2 class="text-lg font-bold text-[#274438]">Log Body Measurement</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-3">
+          <input id="m-date" type="date" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="m-weight" type="number" step="0.1" placeholder="Weight (kg)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="m-waist" type="number" step="0.1" placeholder="Waist cm (opt)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <button onclick="addMeasurement()" class="px-4 py-2 rounded-xl bg-[#4e7d69] text-white text-sm font-semibold hover:bg-[#3f6756]">Add Entry</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-[#274438]">Weight Trend</h3>
+          <button onclick="exportMeasurementsCSV()" class="text-xs font-semibold text-[#4e7d69] underline">Export CSV</button>
+        </div>
+        <div id="weight-chart-container" class="w-full overflow-x-auto">
+          <p class="text-xs text-[#6e857b]">Log at least one measurement to view your calm trend line.</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438] mb-3">History</h3>
+        <div id="measurements-list" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SAFETY & LOGS ==================== -->
+    <section id="tab-safety" class="hidden space-y-5">
+      <!-- Pre-Movement Safety Check -->
+      <div class="glass-card rounded-2xl p-5">
+        <h2 class="text-lg font-bold text-[#274438]">Daily Safety &amp; Comfort Check</h2>
+        <div id="red-flags-list" class="mt-3 space-y-2"></div>
+      </div>
+
+      <!-- Symptom / Comfort Log -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-base font-bold text-[#274438]">Symptom &amp; Comfort Log</h3>
+          <button onclick="exportSymptomsCSV()" class="text-xs font-semibold text-[#4e7d69] underline">Export CSV</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <select id="sym-type" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm">
+            <option value="Head / Ear Discomfort">Head / Ear Discomfort</option>
+            <option value="Digestive Comfort">Digestive Comfort</option>
+            <option value="Pelvic / Cycle Comfort">Pelvic / Cycle Comfort</option>
+            <option value="Joint / Mobility Comfort">Joint / Mobility Comfort</option>
+            <option value="Energy / Fatigue">Energy / Fatigue</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="sym-severity" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm">
+            <option value="Mild (1–3)">Mild (1–3)</option>
+            <option value="Moderate (4–6)">Moderate (4–6)</option>
+            <option value="Strong (7–10)">Strong (7–10)</option>
+          </select>
+          <input id="sym-note" type="text" placeholder="Short note (optional)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <button onclick="addSymptom()" class="px-4 py-2 rounded-xl bg-[#4e7d69] text-white text-sm font-semibold hover:bg-[#3f6756]">Log</button>
+        </div>
+        <div id="symptoms-list" class="mt-3 space-y-2"></div>
+      </div>
+
+      <!-- Initial Setup & Goal Configuration -->
+      <div class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438]">Initial Setup &amp; Goal Configuration</h3>
+        <p class="text-xs text-[#617b6f] mb-3">Saved only in your browser (localStorage) &amp; private backup.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="cfg-goal-label" type="text" placeholder="Goal Label (e.g., Calm Strength)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="cfg-height" type="number" step="0.1" placeholder="Height (cm)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="cfg-start-weight" type="number" step="0.1" placeholder="Start Weight (kg)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="cfg-goal-weight" type="number" step="0.1" placeholder="Target Weight (kg)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+        </div>
+        <button onclick="saveProfileConfig()" class="mt-3 px-4 py-2 rounded-xl bg-[#4e7d69] text-white text-sm font-semibold hover:bg-[#3f6756]">Save Personal Setup</button>
+      </div>
+
+      <!-- Automatic GitHub JSON Sync (Private Repo) -->
+      <div class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438]">Automatic GitHub JSON Sync (Private Repo)</h3>
+        <p class="text-xs text-[#617b6f] mb-3">Point this to a <strong>Private</strong> repo only (e.g., <code>my-rivandell-data</code>). Use a Fine-Grained Token with <code>Contents: Read &amp; write</code> only.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="gh-owner" type="text" placeholder="GitHub Username (owner)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="gh-repo" type="text" placeholder="Private Backup Repo (e.g., my-rivandell-data)" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="gh-path" type="text" placeholder="JSON File Path" value="wellness_backup.json" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+          <input id="gh-token" type="password" placeholder="Fine-Grained Personal Access Token" class="px-3 py-2 rounded-xl border border-[#c8dad1] bg-white text-sm" />
+        </div>
+        <label class="inline-flex items-center gap-2 mt-3 text-xs text-[#3b574b] font-medium">
+          <input id="gh-autopush" type="checkbox" class="rounded accent-[#4e7d69]" />
+          Auto-push to GitHub on every change
+        </label>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button onclick="saveGitHubConfig()" class="px-3.5 py-2 rounded-xl bg-[#4e7d69] text-white text-xs font-semibold">Save Settings</button>
+          <button onclick="pushToGitHub()" class="px-3.5 py-2 rounded-xl bg-[#6a9ab0] text-white text-xs font-semibold">Push JSON to GitHub</button>
+          <button onclick="pullFromGitHub()" class="px-3.5 py-2 rounded-xl bg-[#edf3f0] text-[#274438] text-xs font-semibold border border-[#c5d8cf]">Pull JSON &amp; Update</button>
+        </div>
+        <p id="gh-status" class="text-[11px] text-[#617b6f] mt-2"></p>
+      </div>
+
+      <!-- Manual JSON Backup / Restore -->
+      <div class="glass-card rounded-2xl p-5">
+        <h3 class="text-base font-bold text-[#274438]">Manual Backup &amp; Restore</h3>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button onclick="exportAllJSON()" class="px-3.5 py-2 rounded-xl bg-[#274438] text-white text-xs font-semibold">Export Full JSON</button>
+          <label class="px-3.5 py-2 rounded-xl bg-[#edf3f0] text-[#274438] text-xs font-semibold border border-[#c5d8cf] cursor-pointer">
+            Import JSON
+            <input type="file" accept="application/json" onchange="importAllJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== SECURITY HELPER ====================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== STORAGE KEYS ====================
+    const KEYS = {
+      profile: 'rg_profile_v1',
+      habits: 'rg_habits_v1',
+      workouts: 'rg_workouts_v1',
+      confidence: 'rg_confidence_v1',
+      journal: 'rg_journal_v1',
+      measurements: 'rg_measurements_v1',
+      symptoms: 'rg_symptoms_v1',
+      redFlags: 'rg_redflags_v1',
+      github: 'rg_github_v1'
+    };
+
+    const DEFAULT_PROFILE = {
+      startWeight: null,
+      goalWeight: null,
+      heightCm: null,
+      goalLabel: 'Balanced Wellness Journey'
+    };
+
+    // ==================== FALLBACK CONFIG (overridden by ./config.json) ====================
+    let DAILY_HABITS = [
+      { id: 'h_water', label: 'Hydration — Gentle morning & daytime water' },
+      { id: 'h_posture', label: 'Upright posture & easy meal spacing' },
+      { id: 'h_move', label: 'Daily mindful movement or short walk' },
+      { id: 'h_breath', label: '4–6 calm breathing reset (2 mins)' },
+      { id: 'h_stretch', label: 'Quick neck, shoulder & back mobility' },
+      { id: 'h_sleep', label: 'Restful wind-down before sleep' }
+    ];
+
+    let PRE_STRETCHES = [
+      { id: 'pre1', name: 'Neck Side Tilts', duration: '45s', cue: 'Gently tilt ear toward shoulder; keep jaw soft and breathe out.' },
+      { id: 'pre2', name: 'Shoulder Rolls', duration: '45s', cue: 'Slow backward circles to open chest without straining.' },
+      { id: 'pre3', name: 'Standing Cat-Cow (Hands on Thighs)', duration: '60s', cue: 'Alternate slight arch and round while standing upright.' },
+      { id: 'pre4', name: 'Gentle Ankle Circles', duration: '45s', cue: 'Support yourself on a wall or chair; circle slowly each side.' },
+      { id: 'pre5', name: 'Torso Side Reaches', duration: '45s', cue: 'Reach one arm overhead softly, alternating left and right.' }
+    ];
+
+    let POST_STRETCHES = [
+      { id: 'post1', name: 'Wall Chest Opener', duration: '45s', cue: 'Place forearm on wall, turn body gently away until chest opens.' },
+      { id: 'post2', name: 'Seated Forward Breath', duration: '60s', cue: 'Sit tall, hinge only slightly with long relaxed exhales.' },
+      { id: 'post3', name: 'Calf & Heel Press (Supported)', duration: '45s', cue: 'Hold a wall, gently press back heel down within comfort.' },
+      { id: 'post4', name: 'Upper-Back Hug Stretch', duration: '45s', cue: 'Wrap arms around shoulders and soften between shoulder blades.' },
+      { id: 'post5', name: 'Slow 4–6 Reset Breaths', duration: '60s', cue: 'Inhale softly for 4 counts, exhale slowly for 6 counts.' }
+    ];
+
+    let DAILY_STRETCHES = [
+      { id: 'ds1', name: 'Desk Shoulder Drop', cue: 'Inhale shoulders up briefly, exhale and let them melt down.' },
+      { id: 'ds2', name: 'Seated Spinal Twist', cue: 'Tall spine, gentle twist to look over each shoulder.' },
+      { id: 'ds3', name: 'Wrist & Forearm Release', cue: 'Extend palm gently forward and switch sides.' },
+      { id: 'ds4', name: 'Eyes Soft-Focus Break', cue: 'Look 20 feet away for 20 seconds to rest eye strain.' }
+    ];
+
+    let WORKOUT_EXERCISES = [
+      {
+        id: 'ex1',
+        name: 'Supported Wall Push-Ups',
+        days: ['Mon', 'Wed', 'Fri'],
+        sets: '2–3 sets × 8–12 reps',
+        setup: 'Stand an arm-length from a wall, palms flat at chest height, feet hip-width apart.',
+        steps: '1. Brace lightly and keep body in a straight gentle line.\n2. Bend elbows to bring chest toward the wall.\n3. Press back smoothly without locking elbows.',
+        breathing: 'Inhale as you lower, exhale as you press away.',
+        safety: 'Step closer to the wall for less load. Stop if wrists or shoulders feel sharp pain.',
+        mistakes: 'Flaring elbows straight out or letting hips sag forward.'
+      },
+      {
+        id: 'ex2',
+        name: 'Chair Sit-to-Stand',
+        days: ['Mon', 'Wed', 'Fri'],
+        sets: '2–3 sets × 8–10 reps',
+        setup: 'Sit near the front edge of a sturdy chair, feet flat and hip-width apart.',
+        steps: '1. Lean torso slightly forward.\n2. Press through heels to stand tall.\n3. Lower back to the chair slowly with control.',
+        breathing: 'Exhale as you stand up, inhale as you sit down.',
+        safety: 'Use armrests if needed for joint or balance comfort.',
+        mistakes: 'Dropping down quickly or letting knees cave inward.'
+      },
+      {
+        id: 'ex3',
+        name: 'Standing Wall Angels',
+        days: ['Tue', 'Thu'],
+        sets: '2 sets × 8 reps',
+        setup: 'Stand with upper back and head lightly near a wall, feet a few inches forward.',
+        steps: '1. Raise arms into a gentle goal-post shape.\n2. Slide elbows slowly upward only within comfort.\n3. Lower back down smoothly.',
+        breathing: 'Exhale gently as arms lift, inhale as they lower.',
+        safety: 'Keep range smaller if shoulders feel tight.',
+        mistakes: 'Over-arching the lower back to force arms higher.'
+      },
+      {
+        id: 'ex4',
+        name: 'Supported Marching in Place',
+        days: ['Tue', 'Thu', 'Weekend'],
+        sets: '3–5 min light pace',
+        setup: 'Stand tall near a wall or chair for light fingertip support if desired.',
+        steps: '1. Lift one knee softly to a comfortable height.\n2. Place foot down lightly and alternate.\n3. Keep a calm conversational pace.',
+        breathing: 'Steady rhythmic nasal breathing throughout.',
+        safety: 'Reduce knee height if joints or feet need gentler impact.',
+        mistakes: 'Holding your breath or leaning backward.'
+      },
+      {
+        id: 'ex5',
+        name: 'Standing Calf Raises (Supported)',
+        days: ['Fri', 'Weekend'],
+        sets: '2 sets × 10 reps',
+        setup: 'Stand facing a wall with both hands resting lightly at shoulder height.',
+        steps: '1. Lift heels slightly off the floor.\n2. Pause for 1 second with calm balance.\n3. Lower slowly back down.',
+        breathing: 'Exhale on the lift, inhale as heels lower.',
+        safety: 'Skip or keep very small if foot discomfort is active.',
+        mistakes: 'Bouncing rapidly instead of controlling the descent.'
+      }
+    ];
+
+    let RED_FLAGS = [
+      { id: 'rf1', label: 'No sharp joint, foot, or chest pain during movement' },
+      { id: 'rf2', label: 'No dizziness, sudden headache spike, or nausea' },
+      { id: 'rf3', label: 'Feeling steady and hydrated before starting' }
+    ];
+
+    let currentDayFilter = 'All';
+    let timerSeconds = 45;
+    let timerDefault = 45;
+    let timerInterval = null;
+    let pacerRunning = false;
+    let pacerTimeout = null;
+
+    // ==================== HELPERS ====================
+    function todayKey() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+
+    function readJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeJSON(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // ==================== TABS ====================
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+    };
+
+    // ==================== PROFILE CONFIG ====================
+    function getProfile() {
+      return { ...DEFAULT_PROFILE, ...readJSON(KEYS.profile, {}) };
+    }
+
+    function loadProfileConfig() {
+      const p = getProfile();
+      document.getElementById('header-goal-label').textContent = p.goalLabel || DEFAULT_PROFILE.goalLabel;
+      document.getElementById('cfg-goal-label').value = p.goalLabel || '';
+      document.getElementById('cfg-height').value = p.heightCm ?? '';
+      document.getElementById('cfg-start-weight').value = p.startWeight ?? '';
+      document.getElementById('cfg-goal-weight').value = p.goalWeight ?? '';
+
+      const banner = document.getElementById('setup-banner');
+      banner.classList.toggle('hidden', Boolean(p.startWeight && p.goalWeight && p.heightCm));
+      updateOverviewGoalCard();
+    }
+
+    window.saveProfileConfig = function() {
+      const p = {
+        goalLabel: document.getElementById('cfg-goal-label').value.trim() || DEFAULT_PROFILE.goalLabel,
+        heightCm: parseFloat(document.getElementById('cfg-height').value) || null,
+        startWeight: parseFloat(document.getElementById('cfg-start-weight').value) || null,
+        goalWeight: parseFloat(document.getElementById('cfg-goal-weight').value) || null
+      };
+      writeJSON(KEYS.profile, p);
+      loadProfileConfig();
+      renderWeightChart();
+      showToast('Personal setup saved ✨');
+      triggerAutoSync();
+    };
+
+    function updateOverviewGoalCard() {
+      const p = getProfile();
+      const list = readJSON(KEYS.measurements, []).slice().sort((a, b) => a.date.localeCompare(b.date));
+      const latest = list.length ? list[list.length - 1].weight : p.startWeight;
+
+      document.getElementById('ov-current-weight').textContent = latest ? `${latest.toFixed(1)} kg` : '—';
+
+      if (latest && p.heightCm) {
+        const hM = p.heightCm / 100;
+        const bmi = latest / (hM * hM);
+        document.getElementById('ov-bmi').textContent = `BMI: ${bmi.toFixed(1)}`;
+      } else {
+        document.getElementById('ov-bmi').textContent = 'BMI: Set height in Setup';
+      }
+
+      if (p.startWeight && p.goalWeight) {
+        document.getElementById('ov-goal-range').textContent = `${p.startWeight.toFixed(1)} → ${p.goalWeight.toFixed(1)} kg`;
+        let pct = 0;
+        if (latest !== null && p.startWeight !== p.goalWeight) {
+          pct = Math.max(0, Math.min(100, ((p.startWeight - latest) / (p.startWeight - p.goalWeight)) * 100));
+        }
+        document.getElementById('ov-goal-bar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('ov-goal-range').textContent = 'Not set yet';
+        document.getElementById('ov-goal-bar').style.width = '0%';
+      }
+    }
+
+    // ==================== HABITS & STREAK ====================
+    function loadHabits() {
+      const all = readJSON(KEYS.habits, {});
+      const today = all[todayKey()] || {};
+      const container = document.getElementById('habits-list');
+      let done = 0;
+
+      container.innerHTML = DAILY_HABITS.map(h => {
+        const checked = Boolean(today[h.id]);
+        if (checked) done++;
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl border ${checked ? 'bg-[#eaf2ee]/90 border-[#b6cfc2]' : 'bg-white/75 border-[#e2ece7]'} cursor-pointer transition">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHabit('${escapeHtml(h.id)}')" class="w-4 h-4 rounded accent-[#4e7d69]" />
+            <span class="text-sm ${checked ? 'line-through text-[#6b8579]' : 'text-[#274438] font-medium'}">${escapeHtml(h.label)}</span>
+          </label>`;
+      }).join('');
+
+      document.getElementById('habits-count').textContent = `${done} / ${DAILY_HABITS.length}`;
+      updateStarlightXP(all);
+    }
+
+    window.toggleHabit = function(id) {
+      const all = readJSON(KEYS.habits, {});
+      const day = todayKey();
+      all[day] = all[day] || {};
+      const next = !all[day][id];
+      all[day][id] = next;
+      writeJSON(KEYS.habits, all);
+      loadHabits();
+      calculateStreak();
+      if (next) showToast('+10 Elven Starlight ✨');
+      triggerAutoSync();
+    };
+
+    function updateStarlightXP(allHabits) {
+      let totalChecks = 0;
+      Object.values(allHabits).forEach(dayObj => {
+        Object.values(dayObj || {}).forEach(v => { if (v) totalChecks++; });
+      });
+      const xp = totalChecks * 10;
+      document.getElementById('xp-badge').textContent = `✨ ${xp} Starlight`;
+
+      let rank = 'Shire Gardener';
+      let nextGoal = 100;
+      if (xp >= 500) { rank = 'Keeper of the Golden Mallorn'; nextGoal = 1000; }
+      else if (xp >= 250) { rank = 'Friend of Rivendell'; nextGoal = 500; }
+      else if (xp >= 100) { rank = 'Green-Road Traveler'; nextGoal = 250; }
+
+      document.getElementById('rank-title').textContent = rank;
+      const pct = Math.min(100, Math.round((xp / nextGoal) * 100));
+      document.getElementById('xp-bar').style.width = `${pct}%`;
+      document.getElementById('rank-next').textContent = `${xp} / ${nextGoal} Starlight toward the next Fellowship rank.`;
+    }
+
+    function calculateStreak() {
+      const all = readJSON(KEYS.habits, {});
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const key = d.toISOString().slice(0, 10);
+        const dayObj = all[key] || {};
+        const anyDone = Object.values(dayObj).some(Boolean);
+        if (anyDone) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+        d.setDate(d.getDate() - 1);
+      }
+      document.getElementById('streak-badge').textContent = `🍃 ${streak} day streak`;
+    }
+
+    // ==================== CONFIDENCE ====================
+    function loadConfidence() {
+      const all = readJSON(KEYS.confidence, {});
+      const val = all[todayKey()] ?? 7;
+      document.getElementById('confidence-slider').value = val;
+      document.getElementById('confidence-val').textContent = val;
+    }
+
+    window.saveConfidence = function(val) {
+      document.getElementById('confidence-val').textContent = val;
+      const all = readJSON(KEYS.confidence, {});
+      all[todayKey()] = Number(val);
+      writeJSON(KEYS.confidence, all);
+      triggerAutoSync();
+    };
+
+    // ==================== WORKOUTS & STRETCHES ====================
+    window.setDayFilter = function(day) {
+      currentDayFilter = day;
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        const active = btn.dataset.day === day;
+        btn.className = `day-btn px-3 py-1.5 rounded-xl text-xs font-semibold ${active ? 'bg-[#4e7d69] text-white' : 'bg-[#edf3f0] text-[#3c594d]'}`;
+      });
+      renderWorkout();
+    };
+
+    function renderWorkout() {
+      const doneAll = readJSON(KEYS.workouts, {});
+      const todayDone = doneAll[todayKey()] || {};
+      const filtered = currentDayFilter === 'All'
+        ? WORKOUT_EXERCISES
+        : WORKOUT_EXERCISES.filter(ex => Array.isArray(ex.days) && ex.days.includes(currentDayFilter));
+
+      const listEl = document.getElementById('workout-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="glass-card rounded-2xl p-5 text-sm text-[#617b6f]">No exercises scheduled for ${escapeHtml(currentDayFilter)}. Enjoy a gentle rest day!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(ex => {
+        const checked = Boolean(todayDone[ex.id]);
+        const daysText = Array.isArray(ex.days) ? ex.days.join(', ') : '';
+        return `
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-start justify-between gap-3">
+              <label class="flex items-start gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleWorkout('${escapeHtml(ex.id)}')" class="mt-1 w-4 h-4 rounded accent-[#4e7d69]" />
+                <div>
+                  <h3 class="text-base font-bold ${checked ? 'line-through text-[#6f8a7d]' : 'text-[#274438]'}">${escapeHtml(ex.name)}</h3>
+                  <p class="text-xs text-[#647f73] font-medium">${escapeHtml(ex.sets)} · ${escapeHtml(daysText)}</p>
+                </div>
+              </label>
+              <button onclick="toggleAccordion('acc-${escapeHtml(ex.id)}')" class="text-xs font-semibold text-[#4e7d69] bg-[#eaf2ee] px-2.5 py-1 rounded-lg">Form Guide</button>
+            </div>
+            <div id="acc-${escapeHtml(ex.id)}" class="hidden mt-3 pt-3 border-t border-[#e0ebe5] text-xs text-[#3b574b] space-y-1.5">
+              <p><strong>Setup:</strong> ${escapeHtml(ex.setup)}</p>
+              <p class="whitespace-pre-line"><strong>Steps:</strong>\n${escapeHtml(ex.steps)}</p>
+              <p><strong>Breathing:</strong> ${escapeHtml(ex.breathing)}</p>
+              <p><strong>Safety:</strong> ${escapeHtml(ex.safety)}</p>
+              <p><strong>Avoid:</strong> ${escapeHtml(ex.mistakes)}</p>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.toggleWorkout = function(id) {
+      const all = readJSON(KEYS.workouts, {});
+      const day = todayKey();
+      all[day] = all[day] || {};
+      const next = !all[day][id];
+      all[day][id] = next;
+      writeJSON(KEYS.workouts, all);
+      renderWorkout();
+      if (next) showToast('Movement logged 🍃');
+      triggerAutoSync();
+    };
+
+    window.toggleAccordion = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    };
+
+    function renderStretches() {
+      const preEl = document.getElementById('pre-stretches-list');
+      preEl.innerHTML = PRE_STRETCHES.map(s => `
+        <div class="p-3 rounded-xl bg-white/75 border border-[#e2ece7] text-xs">
+          <div class="flex justify-between font-bold text-[#274438]"><span>${escapeHtml(s.name)}</span><span>${escapeHtml(s.duration)}</span></div>
+          <p class="text-[#5e776c] mt-0.5">${escapeHtml(s.cue)}</p>
+        </div>`).join('');
+
+      const postEl = document.getElementById('post-stretches-list');
+      postEl.innerHTML = POST_STRETCHES.map(s => `
+        <div class="p-3 rounded-xl bg-white/75 border border-[#e2ece7] text-xs">
+          <div class="flex justify-between font-bold text-[#274438]"><span>${escapeHtml(s.name)}</span><span>${escapeHtml(s.duration)}</span></div>
+          <p class="text-[#5e776c] mt-0.5">${escapeHtml(s.cue)}</p>
+        </div>`).join('');
+
+      const dailyEl = document.getElementById('daily-stretches-list');
+      dailyEl.innerHTML = DAILY_STRETCHES.map(s => `
+        <div class="p-3 rounded-xl bg-white/75 border border-[#e2ece7] text-xs">
+          <p class="font-bold text-[#274438]">${escapeHtml(s.name)}</p>
+          <p class="text-[#5e776c] mt-0.5">${escapeHtml(s.cue)}</p>
+        </div>`).join('');
+    }
+
+    // ==================== REST TIMER ====================
+    function updateTimerUI() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+    }
+
+    window.setTimer = function(sec) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerDefault = sec;
+      timerSeconds = sec;
+      document.getElementById('timer-toggle').textContent = 'Start';
+      updateTimerUI();
+    };
+
+    window.toggleTimer = function() {
+      const btn = document.getElementById('timer-toggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Start';
+        return;
+      }
+      btn.textContent = 'Pause';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'Start';
+          showToast('Timer complete ✨');
+        }
+      }, 1000);
+    };
+
+    window.resetTimer = function() {
+      window.setTimer(timerDefault);
+    };
+
+    // ==================== 4-6 BREATHING PACER ====================
+    window.togglePacer = function() {
+      const btn = document.getElementById('pacer-btn');
+      const orb = document.getElementById('pacer-orb');
+      const text = document.getElementById('pacer-text');
+
+      if (pacerRunning) {
+        pacerRunning = false;
+        clearTimeout(pacerTimeout);
+        orb.className = 'pacer-orb w-28 h-28 rounded-full flex items-center justify-center text-white font-semibold text-sm shadow-lg';
+        text.textContent = 'Ready';
+        btn.textContent = 'Begin Breathing';
+        return;
+      }
+
+      pacerRunning = true;
+      btn.textContent = 'Stop';
+
+      function cycle() {
+        if (!pacerRunning) return;
+        text.textContent = 'Inhale 4s';
+        orb.style.transitionDuration = '4s';
+        orb.classList.add('pacer-inhale');
+        orb.classList.remove('pacer-exhale');
+        pacerTimeout = setTimeout(() => {
+          if (!pacerRunning) return;
+          text.textContent = 'Exhale 6s';
+          orb.style.transitionDuration = '6s';
+          orb.classList.remove('pacer-inhale');
+          orb.classList.add('pacer-exhale');
+          pacerTimeout = setTimeout(cycle, 6000);
+        }, 4000);
+      }
+      cycle();
+    };
+
+    // ==================== JOURNAL ====================
+    function renderJournal() {
+      const list = readJSON(KEYS.journal, []);
+      const el = document.getElementById('journal-list');
+      if (!list.length) {
+        el.innerHTML = `<p class="text-xs text-[#6f877b]">No notes yet.</p>`;
+        return;
+      }
+      el.innerHTML = list.slice().reverse().map((item, idx) => `
+        <div class="p-3 rounded-xl bg-white/80 border border-[#e2ece7] flex justify-between items-start gap-2">
+          <div>
+            <p class="text-[11px] font-semibold text-[#6f8a7d]">${escapeHtml(item.date)}</p>
+            <p class="text-sm text-[#274438]">${escapeHtml(item.text)}</p>
+          </div>
+          <button onclick="deleteJournal(${list.length - 1 - idx})" class="text-xs text-[#8d6b6b] hover:underline">Remove</button>
+        </div>`).join('');
+    }
+
+    window.addJournalEntry = function() {
+      const input = document.getElementById('journal-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const list = readJSON(KEYS.journal, []);
+      list.push({ date: todayKey(), text });
+      writeJSON(KEYS.journal, list);
+      input.value = '';
+      renderJournal();
+      showToast('Reflection saved 🍃');
+      triggerAutoSync();
+    };
+
+    window.deleteJournal = function(index) {
+      const list = readJSON(KEYS.journal, []);
+      list.splice(index, 1);
+      writeJSON(KEYS.journal, list);
+      renderJournal();
+      triggerAutoSync();
+    };
+
+    // ==================== MEASUREMENTS & SVG CHART ====================
+    window.addMeasurement = function() {
+      const date = document.getElementById('m-date').value || todayKey();
+      const weight = parseFloat(document.getElementById('m-weight').value);
+      const waist = parseFloat(document.getElementById('m-waist').value) || null;
+      if (!weight || Number.isNaN(weight)) {
+        showToast('Please enter a valid weight');
+        return;
+      }
+      const list = readJSON(KEYS.measurements, []);
+      list.push({ date, weight, waist });
+      writeJSON(KEYS.measurements, list);
+      document.getElementById('m-weight').value = '';
+      document.getElementById('m-waist').value = '';
+      renderMeasurements();
+      updateOverviewGoalCard();
+      showToast('Measurement logged ✨');
+      triggerAutoSync();
+    };
+
+    function renderMeasurements() {
+      const list = readJSON(KEYS.measurements, []).slice().sort((a, b) => b.date.localeCompare(a.date));
+      const el = document.getElementById('measurements-list');
+      if (!list.length) {
+        el.innerHTML = `<p class="text-xs text-[#6f877b]">No measurements logged yet.</p>`;
+      } else {
+        el.innerHTML = list.map((m, i) => `
+          <div class="p-3 rounded-xl bg-white/80 border border-[#e2ece7] flex items-center justify-between">
+            <div>
+              <span class="font-bold text-[#274438]">${escapeHtml(m.weight.toFixed(1))} kg</span>
+              ${m.waist ? `<span class="text-xs text-[#617b6f] ml-2">Waist: ${escapeHtml(m.waist)} cm</span>` : ''}
+              <span class="block text-[11px] text-[#708a7e]">${escapeHtml(m.date)}</span>
+            </div>
+            <button onclick="deleteMeasurement('${escapeHtml(m.date)}', ${m.weight})" class="text-xs text-[#8d6b6b] hover:underline">Delete</button>
+          </div>`).join('');
+      }
+      renderWeightChart();
+    }
+
+    window.deleteMeasurement = function(date, weight) {
+      const list = readJSON(KEYS.measurements, []);
+      const idx = list.findIndex(m => m.date === date && m.weight === weight);
+      if (idx > -1) list.splice(idx, 1);
+      writeJSON(KEYS.measurements, list);
+      renderMeasurements();
+      updateOverviewGoalCard();
+      triggerAutoSync();
+    };
+
+    function renderWeightChart() {
+      const container = document.getElementById('weight-chart-container');
+      const list = readJSON(KEYS.measurements, []).slice().sort((a, b) => a.date.localeCompare(b.date));
+      if (!list.length) {
+        container.innerHTML = `<p class="text-xs text-[#6e857b]">Log at least one measurement to view your calm trend line.</p>`;
+        return;
+      }
+
+      const width = 560;
+      const height = 190;
+      const pad = 34;
+      const weights = list.map(m => m.weight);
+      const minW = Math.min(...weights) - 1;
+      const maxW = Math.max(...weights) + 1;
+      const range = Math.max(1, maxW - minW);
+
+      const pts = list.map((m, i) => {
+        const x = list.length === 1 ? width / 2 : pad + (i / (list.length - 1)) * (width - pad * 2);
+        const y = height - pad - ((m.weight - minW) / range) * (height - pad * 2);
+        return { x, y, ...m };
+      });
+
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const dots = pts.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#4e7d69" stroke="#ffffff" stroke-width="2" />
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="10" fill="#274438" font-weight="600">${escapeHtml(p.weight.toFixed(1))}</text>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto">
+          <line x1="${pad}" y1="${height - pad}" x2="${width - pad}" y2="${height - pad}" stroke="#d1dfd7" stroke-width="1" />
+          ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="#4e7d69" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${dots}
+        </svg>`;
+    }
+
+    // ==================== SAFETY & SYMPTOMS ====================
+    function loadRedFlags() {
+      const all = readJSON(KEYS.redFlags, {});
+      const today = all[todayKey()] || {};
+      const el = document.getElementById('red-flags-list');
+      el.innerHTML = RED_FLAGS.map(rf => {
+        const checked = Boolean(today[rf.id]);
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl border ${checked ? 'bg-[#eaf2ee]/90 border-[#b6cfc2]' : 'bg-white/80 border-[#e2ece7]'} cursor-pointer">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="saveRedFlags('${escapeHtml(rf.id)}')" class="w-4 h-4 rounded accent-[#4e7d69]" />
+            <span class="text-sm text-[#274438]">${escapeHtml(rf.label)}</span>
+          </label>`;
+      }).join('');
+    }
+
+    window.saveRedFlags = function(id) {
+      const all = readJSON(KEYS.redFlags, {});
+      const day = todayKey();
+      all[day] = all[day] || {};
+      all[day][id] = !all[day][id];
+      writeJSON(KEYS.redFlags, all);
+      loadRedFlags();
+      triggerAutoSync();
+    };
+
+    window.addSymptom = function() {
+      const type = document.getElementById('sym-type').value;
+      const severity = document.getElementById('sym-severity').value;
+      const note = document.getElementById('sym-note').value.trim();
+      const list = readJSON(KEYS.symptoms, []);
+      list.push({ date: todayKey(), type, severity, note });
+      writeJSON(KEYS.symptoms, list);
+      document.getElementById('sym-note').value = '';
+      renderSymptoms();
+      showToast('Symptom entry saved');
+      triggerAutoSync();
+    };
+
+    function renderSymptoms() {
+      const list = readJSON(KEYS.symptoms, []);
+      const el = document.getElementById('symptoms-list');
+      if (!list.length) {
+        el.innerHTML = `<p class="text-xs text-[#6f877b]">No symptom entries logged.</p>`;
+        return;
+      }
+      el.innerHTML = list.slice().reverse().map((s, idx) => `
+        <div class="p-3 rounded-xl bg-white/80 border border-[#e2ece7] flex justify-between items-start gap-2">
+          <div>
+            <p class="text-xs font-bold text-[#274438]">${escapeHtml(s.type)} · <span class="text-[#6a9ab0]">${escapeHtml(s.severity)}</span></p>
+            <p class="text-[11px] text-[#6d857b]">${escapeHtml(s.date)}${s.note ? ' — ' + escapeHtml(s.note) : ''}</p>
+          </div>
+          <button onclick="deleteSymptom(${list.length - 1 - idx})" class="text-xs text-[#8d6b6b] hover:underline">Remove</button>
+        </div>`).join('');
+    }
+
+    window.deleteSymptom = function(index) {
+      const list = readJSON(KEYS.symptoms, []);
+      list.splice(index, 1);
+      writeJSON(KEYS.symptoms, list);
+      renderSymptoms();
+      triggerAutoSync();
+    };
+
+    // ==================== EXPORTS & IMPORTS ====================
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function collectAllData() {
+      return {
+        profile: readJSON(KEYS.profile, DEFAULT_PROFILE),
+        habits: readJSON(KEYS.habits, {}),
+        workouts: readJSON(KEYS.workouts, {}),
+        confidence: readJSON(KEYS.confidence, {}),
+        journal: readJSON(KEYS.journal, []),
+        measurements: readJSON(KEYS.measurements, []),
+        symptoms: readJSON(KEYS.symptoms, []),
+        redFlags: readJSON(KEYS.redFlags, {}),
+        exportedAt: new Date().toISOString()
+      };
+    }
+
+    function applyImportedData(data) {
+      if (!data || typeof data !== 'object') return;
+      if (data.profile) writeJSON(KEYS.profile, data.profile);
+      if (data.habits) writeJSON(KEYS.habits, data.habits);
+      if (data.workouts) writeJSON(KEYS.workouts, data.workouts);
+      if (data.confidence) writeJSON(KEYS.confidence, data.confidence);
+      if (Array.isArray(data.journal)) writeJSON(KEYS.journal, data.journal);
+      if (Array.isArray(data.measurements)) writeJSON(KEYS.measurements, data.measurements);
+      if (Array.isArray(data.symptoms)) writeJSON(KEYS.symptoms, data.symptoms);
+      if (data.redFlags) writeJSON(KEYS.redFlags, data.redFlags);
+    }
+
+    window.exportAllJSON = function() {
+      downloadFile('wellness_backup.json', JSON.stringify(collectAllData(), null, 2), 'application/json');
+    };
+
+    window.importAllJSON = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyImportedData(JSON.parse(reader.result));
+          loadProfileConfig();
+          loadHabits();
+          loadConfidence();
+          loadRedFlags();
+          calculateStreak();
+          renderWorkout();
+          renderJournal();
+          renderMeasurements();
+          renderSymptoms();
+          showToast('Backup restored ✨');
+        } catch {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    window.exportMeasurementsCSV = function() {
+      const list = readJSON(KEYS.measurements, []);
+      const rows = ['Date,Weight_kg,Waist_cm', ...list.map(m => `${m.date},${m.weight},${m.waist ?? ''}`)];
+      downloadFile('measurements.csv', rows.join('\n'), 'text/csv');
+    };
+
+    window.exportSymptomsCSV = function() {
+      const list = readJSON(KEYS.symptoms, []);
+      const rows = ['Date,Type,Severity,Note', ...list.map(s => `"${s.date}","${(s.type||'').replace(/"/g,'""')}","${(s.severity||'').replace(/"/g,'""')}","${(s.note||'').replace(/"/g,'""')}"`)];
+      downloadFile('symptoms.csv', rows.join('\n'), 'text/csv');
+    };
+
+    // ==================== PRIVATE GITHUB SYNC ====================
+    function loadGitHubConfig() {
+      const cfg = readJSON(KEYS.github, {});
+      document.getElementById('gh-owner').value = cfg.owner || '';
+      document.getElementById('gh-repo').value = cfg.repo || '';
+      document.getElementById('gh-path').value = cfg.path || 'wellness_backup.json';
+      document.getElementById('gh-token').value = cfg.token || '';
+      document.getElementById('gh-autopush').checked = Boolean(cfg.autopush);
+    }
+
+    window.saveGitHubConfig = function() {
+      const cfg = {
+        owner: document.getElementById('gh-owner').value.trim(),
+        repo: document.getElementById('gh-repo').value.trim(),
+        path: document.getElementById('gh-path').value.trim() || 'wellness_backup.json',
+        token: document.getElementById('gh-token').value.trim(),
+        autopush: document.getElementById('gh-autopush').checked
+      };
+      writeJSON(KEYS.github, cfg);
+      document.getElementById('gh-status').textContent = 'Sync settings saved in this browser.';
+      showToast('GitHub sync settings saved');
+    };
+
+    function triggerAutoSync() {
+      const cfg = readJSON(KEYS.github, {});
+      if (cfg.autopush && cfg.owner && cfg.repo && cfg.token) {
+        pushToGitHub(true);
+      }
+    }
+
+    window.pushToGitHub = async function(silent = false) {
+      const cfg = readJSON(KEYS.github, {});
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (!silent) showToast('Fill GitHub owner, repo & token first');
+        return;
+      }
+      const status = document.getElementById('gh-status');
+      const path = cfg.path || 'wellness_backup.json';
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json'
+      };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(collectAllData(), null, 2))));
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: `Sync wellness backup (${todayKey()})`,
+            content: contentB64,
+            ...(sha ? { sha } : {})
+          })
+        });
+        if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
+        status.textContent = `Last pushed: ${new Date().toLocaleTimeString()}`;
+        if (!silent) showToast('Pushed to private repo ✨');
+      } catch (err) {
+        status.textContent = `Push failed: ${err.message}`;
+        if (!silent) showToast('GitHub push failed');
+      }
+    };
+
+    window.pullFromGitHub = async function() {
+      const cfg = readJSON(KEYS.github, {});
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        showToast('Fill GitHub owner, repo & token first');
+        return;
+      }
+      const status = document.getElementById('gh-status');
+      const path = cfg.path || 'wellness_backup.json';
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+      try {
+        const res = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ''))));
+        applyImportedData(JSON.parse(decoded));
+        loadProfileConfig();
+        loadHabits();
+        loadConfidence();
+        loadRedFlags();
+        calculateStreak();
+        renderWorkout();
+        renderJournal();
+        renderMeasurements();
+        renderSymptoms();
+        status.textContent = `Last pulled: ${new Date().toLocaleTimeString()}`;
+        showToast('Pulled latest backup ✨');
+      } catch (err) {
+        status.textContent = `Pull failed: ${err.message}`;
+        showToast('GitHub pull failed');
+      }
+    };
+
+    // ==================== EXTERNAL CONFIG LOADER ====================
+    async function loadExternalConfig() {
+      try {
+        const res = await fetch('./config.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const cfg = await res.json();
+        if (Array.isArray(cfg.DAILY_HABITS)) DAILY_HABITS = cfg.DAILY_HABITS;
+        if (Array.isArray(cfg.PRE_STRETCHES)) PRE_STRETCHES = cfg.PRE_STRETCHES;
+        if (Array.isArray(cfg.POST_STRETCHES)) POST_STRETCHES = cfg.POST_STRETCHES;
+        if (Array.isArray(cfg.DAILY_STRETCHES)) DAILY_STRETCHES = cfg.DAILY_STRETCHES;
+        if (Array.isArray(cfg.WORKOUT_EXERCISES)) WORKOUT_EXERCISES = cfg.WORKOUT_EXERCISES;
+        if (Array.isArray(cfg.RED_FLAGS)) RED_FLAGS = cfg.RED_FLAGS;
+      } catch (e) {
+        // Offline / local file:// fallback uses built-in defaults safely
+      }
+    }
+
+    // ==================== BOOTSTRAP ====================
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('m-date').value = todayKey();
+      await loadExternalConfig();
+      loadProfileConfig();
+      loadGitHubConfig();
+      loadHabits();
+      loadConfidence();
+      loadRedFlags();
+      calculateStreak();
+      renderWorkout();
+      renderStretches();
+      renderJournal();
+      renderMeasurements();
+      renderSymptoms();
+      updateTimerUI();
+    });
+  </script>
+</body>
+</html>
